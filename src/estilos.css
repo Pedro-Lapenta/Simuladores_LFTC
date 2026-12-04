@@ -51,7 +51,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; }
 html { scroll-padding-top: calc(var(--nav) + var(--s-4)); }
-body { padding-top: var(--nav); }
+body { padding-top: var(--topo-altura, var(--nav)); }
+/* rodapé sempre no fim da janela, mesmo em páginas curtas como o Início */
+#root { min-height: calc(100dvh - var(--topo-altura, var(--nav))); display: flex; flex-direction: column; }
+.conteudo { flex: 1; }
 
 /* ---------- cabeçalho fixo (nav-centre) ---------- */
 
@@ -107,7 +110,7 @@ body { padding-top: var(--nav); }
 }
 @media (max-width: 639px) {
   .topo { height: auto; }
-  body { padding-top: 104px; }
+  :root { --topo-altura: 104px; }
   html { scroll-padding-top: 120px; }
   .topo__wrap { grid-template-columns: 1fr; gap: 0; padding-top: var(--s-3); }
   .topo__nav { justify-self: stretch; height: 48px; margin: 0 calc(-1 * var(--s-2)); }
